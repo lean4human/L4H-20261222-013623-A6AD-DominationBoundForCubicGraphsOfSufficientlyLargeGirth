@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Disconnected cubic graphs and graphs of every even order are included. This is correct because the theorem is stated for all n-vertex cubic graphs. The empty graph is vacuously three-regular and is also covered.",
+      "clause": "cubic",
+      "conclusion": "The clause has no conclusion of its own. It restricts the bound to cubic graphs, as in the Garden sentence, where G is the cubic graph under discussion, and as in KSV Theorem 1.",
+      "definitions": "IsRegularOfDegree 3 states that every vertex has exactly three neighbours. KSV define cubic graphs on page 1 as graphs where every vertex has degree three, which is the same.",
+      "dependencies": "It uses Mathlib's IsRegularOfDegree with the neighbour sets supplied by the Fintype and decidable adjacency instances. The file imports Mathlib.Combinatorics.SimpleGraph.Finite and elaborated at the pinned commit.",
+      "hypotheses": "Only three-regularity is imposed. KSV Theorem 1 assumes neither connectivity nor bridgelessness. The bridgeless graph in Section 2.1 is illustrative, and Lemma 2 on page 4 handles every cubic graph, so the target loses no generality.",
+      "nonvacuity": "Cubic graphs exist at every even order of at least four, and cubic graphs of every girth exist. So the degree hypothesis can hold together with any girth threshold.",
+      "quantifiers": "The universal quantifier over the vertex type, its Fintype instance, the graph and decidable adjacency sits inside the existential girth threshold. It ranges over all finite simple graphs, which become the n-vertex cubic graphs of KSV Theorem 1 once regularity is imposed.",
+      "scope_and_credit": "The class of cubic graphs comes from KSV Theorem 1 by Daniel Král’, Petr Škoda and Jan Volec, which the Garden cites, and from the Garden sentence on node 37038. No agent is named as an author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A small threshold fails. The Petersen graph has girth five, order ten and domination number three, and three exceeds 0.2999 times ten. So the threshold must exceed five, and the existential is essential.",
+      "clause": "threshold",
+      "conclusion": "The clause asserts that a uniform threshold exists. With K fixed at ten thousand in Section 2.3, Theorem 1 bounds the error by a constant times n over g. Any g at least that constant divided by 0.000029 gives the bound.",
+      "definitions": "The threshold g is a natural number compared with the extended girth through the coercion into the extended naturals. No value is fixed, matching the unquantified sufficiently large of the Garden.",
+      "dependencies": "The existence proof uses KSV Lemma 3 with the 79 rules of Figure 3 and the values of Figure 4. It also uses Lemma 2, whose proof is sketched after Rautenbach and Reed. The Lean statement assumes none of these.",
+      "hypotheses": "The existential carries no hypothesis. The statement only asks for some threshold. Any value at least the KSV error constant divided by 0.000029 works.",
+      "nonvacuity": "A huge threshold does not make the claim vacuous. By the Erdős and Sachs theorem cubic graphs of every girth exist, so for every g some cubic graphs satisfy the girth hypothesis.",
+      "quantifiers": "The target begins with an existential natural number g and then quantifies over every finite graph. So one threshold must work for all orders. This is the meaning of sufficiently large girth, and KSV supply it, because their error constant does not depend on n.",
+      "scope_and_credit": "The threshold reflects the sufficiently large of the Garden, credited to KSV. The reading correctly discloses that the rounded coefficient comes from the post, while the theorem has the smaller one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, so a graph whose girth equals g is included, as in KSV. For acyclic graphs egirth is infinite, so the empty graph passes the hypothesis and the empty dominating set handles it.",
+      "clause": "girth",
+      "conclusion": "The clause has no conclusion of its own. With the threshold clause it says the bound holds for every cubic graph with no cycle shorter than the threshold.",
+      "definitions": "Mathlib's egirth is the infimum of cycle lengths over all vertices and cycles, in the extended naturals, and is infinite for acyclic graphs. KSV define girth at least g as having no cycle of length less than g, which is the same condition.",
+      "dependencies": "It uses SimpleGraph.egirth from Mathlib.Combinatorics.SimpleGraph.Girth and the coercion from the natural numbers into the extended naturals. The file elaborated without errors at the pinned Mathlib commit.",
+      "hypotheses": "Requiring g at most egirth means every cycle has length at least g. This matches the hypothesis girth at least g of KSV Theorem 1 and the Garden sentence, with no strict-inequality shift.",
+      "nonvacuity": "Every nonempty finite cubic graph contains a cycle, so its egirth is finite. Cubic graphs of arbitrarily large girth exist, so for every threshold some nonempty graphs satisfy the hypothesis.",
+      "quantifiers": "The girth hypothesis applies to every graph under the universal quantifier with the same threshold g. So all cycles shorter than g are excluded at once.",
+      "scope_and_credit": "The girth condition is the one in the Garden sentence and KSV Theorem 1. Page 2 of Cheng, Shen and Zhang uses the same convention, giving a forest infinite girth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set always dominates, so the clause alone is never false. For the empty graph the empty set dominates. In the KSV construction on page 8, D contains the uncovered vertices, labelled vertices and path ends.",
+      "clause": "dom",
+      "conclusion": "With the limit clause it states that a dominating set of the stated size exists. Gamma is the minimum size of a dominating set, so this is equivalent to the bound on gamma.",
+      "definitions": "KSV page 1 calls D dominating when every vertex is in D or has a neighbour in D. The clause, that every vertex not in D has a neighbour in D, is logically equivalent.",
+      "dependencies": "It uses only Finset membership and SimpleGraph.Adj. Mathlib has no domination library to rely on, as the searches confirm.",
+      "hypotheses": "D is arbitrary, with no independence or connectivity requirement. This matches the plain domination number gamma used by KSV and the Garden.",
+      "nonvacuity": "Every graph has a dominating set, so the clause is satisfiable. On page 8 KSV build a specific dominating set from the labelling, and its expected size gives the bound.",
+      "quantifiers": "The conclusion is existential in a finite vertex set D, and inside it each vertex outside D needs a neighbour in D. The order exists D, for all v, exists u is the definition of domination.",
+      "scope_and_credit": "The notion is the one KSV recall in their introduction and the gamma of the Garden sentence. The credit names the three KSV authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Petersen graph, with girth five and domination number three, fails the bound, since ten thousand times three exceeds 2999 times ten, which I confirmed by decide in Lean. So the bound forces small girth to be excluded, and the threshold does that.",
+      "clause": "limit",
+      "conclusion": "The target concludes the rounded Garden bound of 0.2999 times the order. KSV give 0.299871 n plus a term of order n over g, which is at most 0.2999 n once g is large. So Theorem 1 implies the target.",
+      "definitions": "A set of at most 0.2999 times n elements is the same, after multiplying by ten thousand, as ten thousand times the size of D being at most 2999 times n. This is an exact natural-number inequality with no rounding.",
+      "dependencies": "The proof needs KSV Theorem 1 with the coefficient 0.299871 computed in Section 2.3 on page 9 from Figures 3 and 4. The Lean statement uses only natural-number arithmetic with Finset.card and Fintype.card.",
+      "hypotheses": "No hypothesis is added. The bound is linear in n, so it needs no connectivity and applies equally to each component.",
+      "nonvacuity": "The inequality allows at most 0.2999 times the order. That is strictly less than the full vertex set of any nonempty graph, so the full set is not a witness and the conclusion has content.",
+      "quantifiers": "The bound applies to the set D chosen by the existential and to the order of the same graph, with the fixed integer coefficients ten thousand and 2999.",
+      "scope_and_credit": "The coefficient 0.2999 is the Garden's rounding of the KSV value 0.299871, as the reading says. The KSV reference now carries the written-proof role with a locator naming Theorem 1 on page 2 and its proof in Section 2, pages 2 to 9, so the proof dependency is credited.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45b98f4a2673f5b90e3af47f3601982f11eb8ed621c4a1fa811833c23acc7693",
+  "repository": "lean4human/L4H-20261222-013623-A6AD-DominationBoundForCubicGraphsOfSufficientlyLargeGirth",
+  "reviewer_operation": "site-review-hwt0I2cxYh5G03B0cmnLiue80z0CvbCA9eNFgQdVA3I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the whole discussion sentence as KSV Theorem 1 proves it. Cubic is the degree condition. Threshold is the single sufficiently large girth bound, uniform over all graphs. Girth is the girth hypothesis. Dom is the dominating set behind gamma. Limit is the coefficient 0.2999 times the order, written over the natural numbers. No hypothesis such as connectivity is added and no part of the bound is dropped.",
+  "source_digest": "8526cf274dba0eb6bef02659fb075f388d11bc667cdc54e1a574e02ea96edace",
+  "target_id": "proposition"
+}
