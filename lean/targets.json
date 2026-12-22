@@ -9,5 +9,35 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-013623-A6AD-DominationBoundForCubicGraphsOfSufficientlyLargeGirth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "ed9d754728cdea48ea6542f51f0b9f5d945a0d0aeda9d1e480f700ff037bcf5b",
+      "source": {
+        "revision": "c1d1469daa2c92c5030881f0b678c8e33b592fd2",
+        "path": "README.md",
+        "sha256": "8526cf274dba0eb6bef02659fb075f388d11bc667cdc54e1a574e02ea96edace",
+        "authors": [
+          "Daniel Král’",
+          "Petr Škoda",
+          "Jan Volec"
+        ],
+        "locator": "Open Problem Garden 37038, Discussion, sentence citing [KSV]",
+        "prior_credit": "The Garden cites Daniel Král’, Petr Škoda and Jan Volec. Their first theorem gives a stronger leading coefficient with an error term that decreases relative to the order as the girth grows. The target records the rounded bound in the post."
+      },
+      "reading": {
+        "en": {
+          "statement": "There is an integer $g_0\\ge 0$ such that every finite simple cubic graph on $n$ vertices with girth at least $g_0$ has a dominating set of size at most $0.2999n$.",
+          "title": "A domination bound for cubic graphs of sufficiently large girth",
+          "value": "This published bound shows what large girth alone guarantees and separates that case from the connectivity question."
+        },
+        "zh": {
+          "statement": "存在整数 $g_0\\ge 0$，使得每个有 $n$ 个顶点且围长至少为 $g_0$ 的有限三正则简单图，都有大小至多为 $0.2999n$ 的支配集。",
+          "title": "围长足够大的三正则图的支配数上界",
+          "value": "这项已有结果说明单凭围长条件能得到怎样的保证，便于区分它与三连通条件下的问题。"
+        }
+      }
+    }
+  }
 }
